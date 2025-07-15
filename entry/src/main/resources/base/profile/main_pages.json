@@ -1,0 +1,17 @@
+{
+  "src": [
+    "pages/LoginPage",
+    "pages/WelcomePage",
+    "pages/RegisterPage",
+    "pages/Indexold",
+
+
+
+    "pages/Index",
+    "pages/chatDetail/Detail",
+    "pages/pay/pay",
+
+    "pages/NewsList",
+    "pages/NewsDetail"
+  ]
+}

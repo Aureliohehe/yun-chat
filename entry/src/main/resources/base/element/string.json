@@ -1,0 +1,36 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "云书叙"
+    },
+
+
+
+
+
+   {
+      "name": "MICORPHONE_REASON",
+      "value": "用来录制声音"
+    },
+    {
+      "name": "LOCATION_REASON",
+      "value": "申请地理位置定位"
+    }
+
+
+
+
+
+
+
+  ]
+}

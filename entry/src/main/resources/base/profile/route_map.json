@@ -1,0 +1,70 @@
+{
+  "routerMap": [
+    {
+      "name":"welcome",
+      "pageSourceFile": "src/main/ets/views/welcome.ets",
+      "buildFunction": "welcomebuilder"
+    },
+    {
+      "name": "Login",
+      "pageSourceFile": "src/main/ets/views/Login.ets",
+      "buildFunction": "Loginbuilder"
+    },
+    {
+      "name": "Register",
+      "pageSourceFile": "src/main/ets/views/Register.ets",
+      "buildFunction": "Registerbuilder"
+    },
+    {
+      "name": "main",
+      "pageSourceFile": "src/main/ets/views/main.ets",
+      "buildFunction": "mainbuilder"
+
+    },
+    {
+      "name": "PersonalProfile",
+      "pageSourceFile": "src/main/ets/views/PersonalProfile.ets",
+      "buildFunction": "PersonalProfilebuilder"
+    },
+    {
+      "name": "MyCollection",
+      "pageSourceFile": "src/main/ets/views/MyCollection.ets",
+      "buildFunction": "MyCollectionbuilder"
+    },
+    {
+      "name": "Settings",
+      "pageSourceFile": "src/main/ets/views/Settings.ets",
+      "buildFunction": "Settingsbuilder"
+    },
+    {
+      "name": "ChatDetail",
+      "pageSourceFile": "src/main/ets/views/ChatDetail.ets",
+      "buildFunction": "ChatDetailBuilder"
+    },
+    {
+      "name": "PrivacyPolicy",
+      "pageSourceFile": "src/main/ets/views/PrivacyPolicy.ets",
+      "buildFunction": "PrivacyBuilder"
+    },
+    {
+      "name": "UserAgreements",
+      "pageSourceFile": "src/main/ets/views/UserAgreements.ets",
+      "buildFunction": "UserBuilder"
+    },
+    {
+      "name": "Notice",
+      "pageSourceFile": "src/main/ets/views/Notice.ets",
+      "buildFunction": "Noticebuilder"
+    },
+    {
+      "name": "Account",
+      "pageSourceFile": "src/main/ets/views/Account.ets",
+      "buildFunction": "Accountbuilder"
+    },
+    {
+      "name": "About",
+      "pageSourceFile": "src/main/ets/views/About.ets",
+      "buildFunction": "Aboutbuilder"
+    }
+  ]
+}
