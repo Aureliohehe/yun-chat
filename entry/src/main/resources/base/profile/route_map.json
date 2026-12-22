@@ -37,11 +37,6 @@
       "buildFunction": "Settingsbuilder"
     },
     {
-      "name": "ChatDetail",
-      "pageSourceFile": "src/main/ets/views/ChatDetail.ets",
-      "buildFunction": "ChatDetailBuilder"
-    },
-    {
       "name": "PrivacyPolicy",
       "pageSourceFile": "src/main/ets/views/PrivacyPolicy.ets",
       "buildFunction": "PrivacyBuilder"

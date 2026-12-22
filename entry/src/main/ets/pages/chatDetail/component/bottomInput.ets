@@ -244,32 +244,27 @@ export struct bottomInput {
     clearInterval(this.timer)
   }
 
-  // 检查权限
-  checkPermission() {
+  // 检查并申请麦克风权限
+  async checkPermission() {
     const result =
       bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_WITH_APPLICATION) //获取ApplicationInfo后获取应用的tokenId
     const manager = abilityAccessCtrl.createAtManager() //创建一个manager
     const status = manager.checkAccessTokenSync(result.appInfo.accessTokenId, "ohos.permission.MICROPHONE") //检查是否开启权限
-    // result.appInfo.accessTokenId是应用的tokenId
-    //拿到当前的麦克风权限 允许、不允许
     if (status === abilityAccessCtrl.GrantStatus.PERMISSION_DENIED) {
-      // 此处是拒绝
-      // 此时此刻是无法录音且无法再申请了
-      // 打开系统设置页面手动打开权限
-      // ability 传参数 打开设置页
-      const context = getContext() as common.UIAbilityContext //将上下文断言成UIAbilityContext才可以启动ability
-      context.startAbility({
-        bundleName: "com.huawei.hmos.settings",
-        abilityName: "com.huawei.hmos.settings.MainAbility",
-        uri: "application_info_entry",
-        parameters: {
-          pushParams: result.name//打开具体的应用名称
+      try {
+        const permissions: Array<Permissions> = ['ohos.permission.MICROPHONE']
+        const requestResult = await manager.requestPermissionsFromUser(getContext(), permissions)
+        if (requestResult.authResults[0] === 0) {
+          this.anshuShowVoice = true
+          this.beginCollectVoice()
+        } else {
+          promptAction.showToast({ message: '需要麦克风权限才能录音' })
         }
-      })
+      } catch (error) {
+        promptAction.showToast({ message: '麦克风权限申请失败' })
+      }
     } else {
-      //此处是同意
       this.anshuShowVoice = true
-      //开始收音
       this.beginCollectVoice()
     }
   }

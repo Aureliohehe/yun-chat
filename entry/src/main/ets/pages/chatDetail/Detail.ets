@@ -10,6 +10,7 @@ import { VoiceTranslate } from '../../utils/voiceTranslate';
 import { preViewImg } from '../coponents/previewDalog';
 import { bottomInput } from './component/bottomInput';
 import { location } from './component/location';
+import { EmptyState } from '../../views/UIComponent';
 import { message } from './component/message';
 
 @Entry
@@ -73,17 +74,22 @@ struct Detail {
     this.scroller.scrollEdge(Edge.Bottom)
   }
   async messageRes(text: string) {
-    const res = await getRequestMseeage(text)
-    let mesage = new MessageInfoModel({
-      messageContent: res.content,
-      sendUser: this.person,
-      connectUser: this.person,
-    } as MessageInfo)
-    WeChectStore.addChatMessage(this.person.userId, mesage) //添加为何xx联系人的消息记录
-    this.messgaeList.push(mesage)
-    this.ifInputing = false
-    this.scroller.scrollEdge(Edge.Bottom)
-    VoiceTranslate.textToVoice("你好呀")//使用小艺语音播报
+    try {
+      const res = await getRequestMseeage(text)
+      let mesage = new MessageInfoModel({
+        messageContent: res.content,
+        sendUser: this.person,
+        connectUser: this.person,
+      } as MessageInfo)
+      WeChectStore.addChatMessage(this.person.userId, mesage) //添加为何xx联系人的消息记录
+      this.messgaeList.push(mesage)
+      this.ifInputing = false
+      this.scroller.scrollEdge(Edge.Bottom)
+      VoiceTranslate.textToVoice("你好呀")//使用小艺语音播报
+    } catch (error) {
+      this.ifInputing = false
+      promptAction.showToast({ message: '回复失败，请稍后重试' })
+    }
   }
   onPageShow(): void {
     setTimeout(()=>{
@@ -174,28 +180,36 @@ struct Detail {
       }
       .width('100%')
       Column() {
-        // Button().onClick(()=>{this.scroller.scrollEdge(Edge.Bottom)})
-        List({ scroller: this.scroller }) {
-          ForEach(this.messgaeList, (item: MessageInfoModel) => {
-            ListItem() {
-              message({
-                message: item,
-                delMessage: () => {
-                  this.delMessage(item)
-                },
-                preViewImg:()=>{
-                  this.diagType=item.messageType//告诉预览器当前是什么类型
-                  this.preViewImg(item)
-                }
-              })
-            }
+        if (this.messgaeList.length === 0) {
+          EmptyState({
+            title: '还没有聊天记录',
+            description: '发送一条消息，开始和书友交流吧',
+            icon: $r('app.media.group')
           })
+            .layoutWeight(1)
+        } else {
+          List({ scroller: this.scroller }) {
+            ForEach(this.messgaeList, (item: MessageInfoModel) => {
+              ListItem() {
+                message({
+                  message: item,
+                  delMessage: () => {
+                    this.delMessage(item)
+                  },
+                  preViewImg:()=>{
+                    this.diagType=item.messageType//告诉预览器当前是什么类型
+                    this.preViewImg(item)
+                  }
+                })
+              }
+            })
+          }
+          .onAppear(() => {
+            this.scroller.scrollEdge(Edge.Bottom)
+          })
+          .backgroundColor($r("app.color.back_color"))
+          .layoutWeight(1)
         }
-        .onAppear(() => {
-          this.scroller.scrollEdge(Edge.Bottom)
-        })
-        .backgroundColor($r("app.color.back_color"))
-        .layoutWeight(1)
       }
       .onAreaChange((oldValue, newValue) => {
         // this.scroller.scrollEdge(Edge.Bottom)

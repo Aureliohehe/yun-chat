@@ -18,6 +18,7 @@ export struct Register {
   @State confirmPwd: string = '';
   @State gender: string = '';
   @State isSelect: boolean = false;
+  @State isLoading: boolean = false;
   @Consume pageInfos: NavPathStack;
 
   hasSelector(): boolean {
@@ -55,18 +56,26 @@ export struct Register {
       avatar: this.avatar
     };
 
+    if (this.isLoading) {
+      return;
+    }
+    this.isLoading = true;
     axios({
       method: "POST",
       url: "http://47.109.74.84:9999/ddchat/index/register",
       data: user
     }).then((res: AxiosResponse<ResponseDao<IUserDao>>) => {
+      this.isLoading = false;
       const data: ResponseDao<IUserDao> = res.data;
       if (data.code === "S1") {
         promptAction.showToast({ message: '注册成功' });
         this.pageInfos.pushPathByName("Login", null, false);
       } else {
-        promptAction.showToast({ message: data.message });
+        promptAction.showToast({ message: data.message ? data.message : '注册失败' });
       }
+    }).catch(() => {
+      this.isLoading = false;
+      promptAction.showToast({ message: '网络异常，请稍后重试' });
     })
   }
 
@@ -266,8 +275,8 @@ export struct Register {
             .alignItems(VerticalAlign.Center)
 
             PrimaryButton({
-              text: '同意并注册',
-              enabled: this.hasSelector(),
+              text: this.isLoading ? '注册中...' : '同意并注册',
+              enabled: this.hasSelector() && !this.isLoading,
               onTap: () => {
                 this.onRegister()
               }

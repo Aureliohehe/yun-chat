@@ -1,4 +1,5 @@
 import { CommonTitle, MenuRow } from './UIComponent'
+import { AuthStore } from '../utils/auth_store'
 
 @Builder
 function Settingsbuilder() {
@@ -56,7 +57,21 @@ export struct Settings {
             .borderRadius(16)
             .border({ width: 1, color: $r('app.color.divider') })
 
-            Text('更多隐私与协议内容可在登录页查看')
+            Button('退出登录', { type: ButtonType.Normal, stateEffect: true })
+              .width('100%')
+              .height(48)
+              .backgroundColor($r('app.color.paper_surface'))
+              .fontColor($r('app.color.danger'))
+              .fontSize(15)
+              .borderRadius(12)
+              .border({ width: 1, color: $r('app.color.danger') })
+              .onClick(() => {
+                AuthStore.clear()
+                this.pageInfos.clear(false)
+                this.pageInfos.pushPathByName('Login', null, false)
+              })
+
+            Text('退出登录后会清除本地登录状态')
               .fontSize(12)
               .fontColor($r('app.color.ink_muted'))
               .width('100%')

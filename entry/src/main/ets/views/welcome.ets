@@ -1,3 +1,5 @@
+import { AuthStore } from '../utils/auth_store'
+
 @Builder
 function welcomebuilder() {
   welcome()
@@ -20,7 +22,11 @@ struct welcome {
       })
 
       setTimeout(() => {
-        this.pageInfos.pushPathByName('Login', null, false)
+        if (AuthStore.getToken().length > 0) {
+          this.pageInfos.pushPathByName('main', null, false)
+        } else {
+          this.pageInfos.pushPathByName('Login', null, false)
+        }
       }, 1900)
     }, 200)
   }

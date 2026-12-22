@@ -1,9 +1,13 @@
 import picker from '@ohos.file.picker';
 import { MenuRow } from './UIComponent';
+import { current_user } from '../const';
+import { userInfo, userInfoModel } from '../modles/UserInfo';
 
 @Component
 export struct My {
   @Consume pageInfos: NavPathStack;
+  @StorageProp(current_user)
+  currentUser: userInfoModel = new userInfoModel({} as userInfo);
   @State avatar: Resource = $r('app.media.user_avatar');
   @State avatarUri: string = '';
 
@@ -54,6 +58,16 @@ export struct My {
                 .onClick(() => {
                   this.selectImage()
                 })
+            } else if (this.currentUser.avatar) {
+              Image(this.currentUser.avatar)
+                .width(64)
+                .height(64)
+                .borderRadius(32)
+                .objectFit(ImageFit.Cover)
+                .border({ width: 2, color: $r('app.color.paper_surface') })
+                .onClick(() => {
+                  this.selectImage()
+                })
             } else {
               Image(this.avatar)
                 .width(64)
@@ -67,7 +81,7 @@ export struct My {
             }
 
             Column({ space: 5 }) {
-              Text('墨客闲人')
+              Text(this.currentUser.userName ? this.currentUser.userName : '墨客闲人')
                 .fontSize(20)
                 .fontWeight(FontWeight.Medium)
                 .fontColor($r('app.color.ink_primary'))

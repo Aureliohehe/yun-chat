@@ -1,6 +1,7 @@
 import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
+import { AuthStore } from '../utils/auth_store';
 
 const DOMAIN = 0x0000;
 
@@ -15,8 +16,9 @@ export default class EntryAbility extends UIAbility {
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
-    // Main window is created, set main page for this ability
+    // Main window is created, restore session before loading the root page
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
+    AuthStore.restore(this.context);
 
     windowStage.loadContent('pages/Indexold', (err) => {
       if (err.code) {

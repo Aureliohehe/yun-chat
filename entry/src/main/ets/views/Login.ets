@@ -1,7 +1,9 @@
 import { CommonTitle, PrimaryButton } from './UIComponent';
 
 import axios, { AxiosResponse } from '@ohos/axios'
-import { IUser, IUserDao, ResponseDao } from "../model/APImodel";
+import { IUser, IUserDao, IUserInfo, ResponseDao } from "../model/APImodel";
+import { userInfoModel } from '../modles/UserInfo';
+import { AuthStore } from '../utils/auth_store';
 import { promptAction } from "@kit.ArkUI";
 
 @Builder
@@ -9,11 +11,21 @@ function Loginbuilder() {
   login()
 }
 
+function toLocalUser(info: IUserInfo): userInfoModel {
+  const parsedId = Number(info.id)
+  return new userInfoModel({
+    userName: info.nickname ? info.nickname : (info.email ? info.email : '书友'),
+    avatar: info.avatar ? info.avatar : '',
+    userId: Number.isNaN(parsedId) ? 0 : parsedId
+  })
+}
+
 @Component
 export struct login {
   @State username: string = '';
   @State password: string = '';
   @State rememberMe: boolean = false;
+  @State isLoading: boolean = false;
   @Consume pageInfos: NavPathStack
 
   build() {
@@ -120,8 +132,8 @@ export struct login {
               .alignItems(VerticalAlign.Center)
 
               PrimaryButton({
-                text: '登录',
-                enabled: this.username.length > 0 && this.password.length > 0,
+                text: this.isLoading ? '登录中...' : '登录',
+                enabled: !this.isLoading && this.username.length > 0 && this.password.length > 0,
                 onTap: () => {
                   this.onLogin()
                 }
@@ -190,6 +202,10 @@ export struct login {
   }
 
   onLogin() {
+    if (this.isLoading) {
+      return
+    }
+    this.isLoading = true
     const user: IUser = {
       email: this.username,
       password: this.password
@@ -199,12 +215,17 @@ export struct login {
       url: "http://47.109.74.84:9999/ddchat/index/login",
       data: user
     }).then((res: AxiosResponse<ResponseDao<IUserDao>>) => {
+      this.isLoading = false
       const data: ResponseDao<IUserDao> = res.data
-      if (data.code === "S1") {
+      if (data.code === "S1" && data.data) {
+        AuthStore.saveSession(data.data.token, toLocalUser(data.data.userInfo))
         this.pageInfos.pushPathByName("main", null, false)
       } else {
-        promptAction.showToast({ message: data.message })
+        promptAction.showToast({ message: data.message ? data.message : '登录失败，请检查账号密码' })
       }
+    }).catch(() => {
+      this.isLoading = false
+      promptAction.showToast({ message: '网络异常，请稍后重试' })
     })
   }
 }
