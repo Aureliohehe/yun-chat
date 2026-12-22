@@ -1,12 +1,10 @@
 import { connect } from "../pages/coponents/connect"
 import { NewsList } from "../pages/NewsList"
-import { Address } from "./Address"
-import { Chat } from "./Chat"
 import { Dynamic } from "./Dynamic"
 import { My } from "./My"
 
 @Builder
-function mainbuilder(){
+function mainbuilder() {
   Main()
 }
 
@@ -17,12 +15,22 @@ export struct Main {
   @Builder
   tabBuilder(title: string, icon: Resource, index: number) {
     Column() {
-      Image(icon).width(20).height(20)
-        .fillColor(this.currentIndex == index ? '#4CAF50' : '#9CA3AF')
-      Text(title).fontSize(12).fontColor(this.currentIndex == index ? '#4CAF50' : '#9CA3AF')
+      Image(icon)
+        .width(22)
+        .height(22)
+        .fillColor(this.currentIndex === index ? $r('app.color.brand') : $r('app.color.ink_muted'))
+      Text(title)
+        .fontSize(11)
+        .fontColor(this.currentIndex === index ? $r('app.color.brand') : $r('app.color.ink_muted'))
+        .fontWeight(this.currentIndex === index ? FontWeight.Medium : FontWeight.Normal)
         .margin({ top: 4 })
-    }.width('100%').height(50)
+    }
+    .width('100%')
+    .height(60)
+    .justifyContent(FlexAlign.Center)
+    .alignItems(HorizontalAlign.Center)
   }
+
   build() {
     NavDestination() {
       Tabs({ barPosition: BarPosition.End }) {
@@ -41,15 +49,18 @@ export struct Main {
         TabContent() {
           My()
         }.tabBar(this.tabBuilder('吾卷', $r('app.media.tab_my'), 3))
-      }.divider({
-        strokeWidth: 2,
-        color: '#f5f5f5',
+      }
+      .barHeight(60)
+      .barBackgroundColor($r('app.color.paper_surface'))
+      .divider({
+        strokeWidth: 1,
+        color: $r('app.color.divider'),
         startMargin: 0,
         endMargin: 0
-      }).onChange((index: number) => {
+      })
+      .onChange((index: number) => {
         this.currentIndex = index
       })
     }.hideTitleBar(true)
-
   }
 }

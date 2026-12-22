@@ -2,50 +2,47 @@
   "color": [
     {
       "name": "start_window_background",
-      "value": "#FFFFFF"
+      "value": "#F7F5EF"
     },
-
-
-
     {
       "name": "primary",
-      "value": "#1AAD19"
+      "value": "#2F6F5E"
     },
     {
       "name": "second_primary",
-      "value": "#a9ea7a"
+      "value": "#E8F2ED"
     },
     {
       "name": "text_primary",
-      "value": "#2A2929"
+      "value": "#232724"
     },
     {
       "name": "text_second",
-      "value": "#818181"
+      "value": "#6F746F"
     },
     {
       "name": "back_color",
-      "value": "#ededed"
+      "value": "#F7F5EF"
     },
     {
       "name": "second_back_color",
-      "value": "#f6f6f6"
+      "value": "#EFEAE0"
     },
     {
       "name": "border_color",
-      "value": "#f4f5f6"
+      "value": "#E6E0D4"
     },
     {
       "name": "danger",
-      "value": "#e75f58"
+      "value": "#C94A4A"
     },
     {
       "name": "white",
-      "value": "#ffffff"
+      "value": "#FFFFFF"
     },
     {
       "name": "bottom_color",
-      "value": "#a4a4a4"
+      "value": "#9A9F98"
     },
     {
       "name": "bottom_voice_color",
@@ -65,11 +62,11 @@
     },
     {
       "name": "chat_primary",
-      "value": "#8aec71"
+      "value": "#2F6F5E"
     },
     {
       "name": "animate_voice_color",
-      "value": "#4a8040"
+      "value": "#4A7D6E"
     },
     {
       "name": "black",
@@ -77,7 +74,7 @@
     },
     {
       "name": "popup_back",
-      "value": "#4d4d4d"
+      "value": "#2B2A26"
     },
     {
       "name": "location_back",
@@ -85,15 +82,51 @@
     },
     {
       "name": "pay_back",
-      "value": "#57ab70"
+      "value": "#C08A4E"
+    },
+    {
+      "name": "paper_bg",
+      "value": "#F7F5EF"
+    },
+    {
+      "name": "paper_surface",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "paper_secondary",
+      "value": "#EFEAE0"
+    },
+    {
+      "name": "ink_primary",
+      "value": "#232724"
+    },
+    {
+      "name": "ink_secondary",
+      "value": "#6F746F"
+    },
+    {
+      "name": "ink_muted",
+      "value": "#9A9F98"
+    },
+    {
+      "name": "brand",
+      "value": "#2F6F5E"
+    },
+    {
+      "name": "brand_light",
+      "value": "#E8F2ED"
+    },
+    {
+      "name": "brand_dark",
+      "value": "#245549"
+    },
+    {
+      "name": "accent_gold",
+      "value": "#C08A4E"
+    },
+    {
+      "name": "divider",
+      "value": "#E6E0D4"
     }
-
-
-
-
-
-
-
-
   ]
 }

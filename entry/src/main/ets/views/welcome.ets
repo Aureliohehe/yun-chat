@@ -1,80 +1,92 @@
 @Builder
-function welcomebuilder()
-{
+function welcomebuilder() {
   welcome()
 }
 
-
 @Component
 struct welcome {
-  @State private scaleValue: number = 0.8;  // 初始缩放值
-  @State private opacityValue: number = 0;  // 初始透明度
-  @Consume pageInfos: NavPathStack;
+  @State private scaleValue: number = 0.9
+  @State private opacityValue: number = 0
+  @Consume pageInfos: NavPathStack
 
-  private readonly splashImage = $r('app.media.wel');
-
-  // 生命周期函数，组件显示时触发
   aboutToAppear() {
-    // 启动动画序列
     setTimeout(() => {
-      // 第一阶段：淡入和放大动画 (1秒)
       animateTo({
-        duration: 1000,
+        duration: 900,
         curve: Curve.EaseOut
       }, () => {
-        this.scaleValue = 1.2;  // 放大到1.2倍
-        this.opacityValue = 1;  // 完全不透明
-      });
+        this.scaleValue = 1
+        this.opacityValue = 1
+      })
 
-      // 第二阶段：保持1秒后跳转
       setTimeout(() => {
-        // 这里添加你的页面跳转逻辑
-        this.pageInfos.pushPathByName("Login", null, false); //
-      }, 2000); // 总共3秒 = 1秒动画 + 2秒延迟
-    }, 300); // 延迟300ms确保布局完成
+        this.pageInfos.pushPathByName('Login', null, false)
+      }, 1900)
+    }, 200)
   }
 
   build() {
     NavDestination() {
-      Stack() {
-        // 背景层
-        Column() {
+      Column() {
+        Column({ space: 14 }) {
+          Stack({ alignContent: Alignment.Center }) {
+            Column()
+              .width(160)
+              .height(160)
+              .borderRadius(80)
+              .backgroundColor($r('app.color.brand_light'))
+              .opacity(0.8)
 
-        }
-        .width('100%')
-        .height('100%')
-        .linearGradient({
-          angle: 180,
-          colors: [['#e6f7ff', 0.0], ['#ffffff', 1.0]]
-        })
-        // 内容层
-        Column() {
-          Image(this.splashImage)
-            .objectFit(ImageFit.Contain)
-            .width('100%')
-            .height('100%')
+            Image($r('app.media.logo'))
+              .width(112)
+              .height(112)
+              .borderRadius(28)
+              .objectFit(ImageFit.Cover)
+          }
+          .width(180)
+          .height(180)
+          .scale({ x: this.scaleValue, y: this.scaleValue })
+          .opacity(this.opacityValue)
 
-            .scale({ x: this.scaleValue, y: this.scaleValue })
+          Text('云书叙')
+            .fontSize(32)
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.ink_primary'))
+            .letterSpacing(2)
             .opacity(this.opacityValue)
 
           Text('让美好相遇在云端')
-            .fontSize(24)
-            .fontColor('#4A5568')
-            .margin({ top: 40 })
+            .fontSize(16)
+            .fontColor($r('app.color.brand'))
+            .letterSpacing(1)
             .opacity(this.opacityValue)
 
-          Text('Version 1.0.0')
-            .fontSize(16)
-            .fontColor('#718096')
-            .margin({ top: 100 })
+          Text('以书会友 · 深度交流')
+            .fontSize(13)
+            .fontColor($r('app.color.ink_muted'))
+            .margin({ top: 4 })
             .opacity(this.opacityValue)
         }
+        .layoutWeight(1)
         .width('100%')
-        .height('100%')
+        .justifyContent(FlexAlign.Center)
         .alignItems(HorizontalAlign.Center)
+
+        Text('Version 1.0.0')
+          .fontSize(12)
+          .fontColor($r('app.color.ink_muted'))
+          .margin({ bottom: 28 })
       }
       .width('100%')
       .height('100%')
+      .linearGradient({
+        angle: 180,
+        colors: [
+          ['#E8F2ED', 0.0],
+          ['#F7F5EF', 0.55],
+          ['#F7F5EF', 1.0]
+        ]
+      })
     }
     .hideTitleBar(true)
   }
