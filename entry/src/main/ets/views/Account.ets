@@ -22,7 +22,7 @@ export struct Account {
             Text('账号注册与登录说明')
               .fontSize(20)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#222')
+              .fontColor($r('app.color.ink_primary'))
               .margin({  bottom: 16 })
             Text('1.账号注册')
               .fontSize(16)
@@ -71,7 +71,7 @@ export struct Account {
       }
       .width('100%')
       .height('100%')
-      .backgroundColor('#F5F7FA')
+      .backgroundColor($r('app.color.paper_bg'))
     }.hideTitleBar(true)
   }
 }

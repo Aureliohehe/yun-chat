@@ -1,92 +1,76 @@
-import router from '@ohos.router';
-import { CommonTitle } from './UIComponent'
+import { CommonTitle, MenuRow } from './UIComponent'
+
 @Builder
-function Settingsbuilder()
-{
+function Settingsbuilder() {
   Settings()
 }
+
 interface ListItem {
-  title: string;
-  hasDivider?: boolean;
-  hasArrow?: boolean;
-  targetPage: string;
+  title: string
+  subtitle: string
+  targetPage: string
 }
 
 @Component
 export struct Settings {
-  @Consume pageInfos: NavPathStack;
-  private notifyEnabled: boolean = true;
+  @Consume pageInfos: NavPathStack
   private items: ListItem[] = [
-    {title: '账号', hasDivider: true, hasArrow: true, targetPage: "Account"
-    },
-    {title: '通知', hasDivider: true,hasArrow: true,targetPage: "Notice"},
-    {title: '关于', hasArrow: true,targetPage: "About"}
+    { title: '账号与安全', subtitle: '账号注册与登录说明', targetPage: 'Account' },
+    { title: '通知与公告', subtitle: '通知设置与平台公告', targetPage: 'Notice' },
+    { title: '关于云书叙', subtitle: '平台介绍与版本信息', targetPage: 'About' }
   ]
-
-
-
 
   build() {
     NavDestination() {
       Column() {
         CommonTitle({
-          isShowBack: true, title: '设置', onBack: () => {
+          isShowBack: true,
+          title: '设置',
+          onBack: () => {
             this.pageInfos.pop()
           }
         })
-        List({ space: 0 }) {
-          ForEach(this.items, (item: ListItem, index: number) => {
-            ListItem() {
-              Row() {
-                Text(item.title)
-                  .fontSize(18)
-                  .fontWeight(FontWeight.Medium)
 
-                if (item.hasArrow) {
-                  Image($r('app.media.right_arrow'))
-                    .width(20)
-                    .height(20)
-                    .margin({ left: 8 })
+        Scroll() {
+          Column({ space: 14 }) {
+            Column() {
+              ForEach(this.items, (item: ListItem, index: number) => {
+                MenuRow({
+                  title: item.title,
+                  subtitle: item.subtitle,
+                  onTap: () => {
+                    this.pageInfos.pushPathByName(item.targetPage, null, false)
+                  }
+                })
+
+                if (index !== this.items.length - 1) {
+                  Divider()
+                    .strokeWidth(1)
+                    .color($r('app.color.divider'))
+                    .margin({ left: 16, right: 16 })
                 }
-              }
+              })
+            }
+            .width('100%')
+            .backgroundColor($r('app.color.paper_surface'))
+            .borderRadius(16)
+            .border({ width: 1, color: $r('app.color.divider') })
+
+            Text('更多隐私与协议内容可在登录页查看')
+              .fontSize(12)
+              .fontColor($r('app.color.ink_muted'))
               .width('100%')
-              .height(56)
-              .padding({ left: 16, right: 16 })
-              .justifyContent(FlexAlign.SpaceBetween)
-              .alignItems(VerticalAlign.Center)
-            }
-            .borderRadius(8)
-            .onClick(() => {
-              this.pageInfos.pushPathByName(item.targetPage,null,false);
-            })
-
-            // 将Divider放在ListItem内部作为最后一项
-            if (item.hasDivider && index !== this.items.length - 1) {
-              ListItem() {
-                Divider()
-                  .strokeWidth(1)
-                  .color('#F1F1F1')
-                  .margin({ left: 16, right: 16 })
-              }
-              .height(1)  // 设置分割线高度
-            }
-          })
+              .textAlign(TextAlign.Center)
+          }
+          .width('100%')
+          .padding({ left: 20, right: 20, top: 12, bottom: 20 })
         }
-        .width('100%')
-        .height('100%')
-        .backgroundColor('#FFFFFF')
-
+        .layoutWeight(1)
+        .scrollBar(BarState.Off)
       }
       .width('100%')
       .height('100%')
-      .backgroundColor('#F5F7FA')
+      .backgroundColor($r('app.color.paper_bg'))
     }.hideTitleBar(true)
-  }
-}
-
-@Component
-struct SettingsPage {
-  build() {
-    Settings();
   }
 }

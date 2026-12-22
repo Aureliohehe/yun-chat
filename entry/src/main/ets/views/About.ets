@@ -22,7 +22,7 @@ export struct About {
             Text('关于"云书叙"平台')
               .fontSize(20)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#222')
+              .fontColor($r('app.color.ink_primary'))
               .margin({ bottom: 16 })
             Text('"云书叙"是专为热爱阅读的书友、作者、编辑及书店从业者打造的即时通讯与社交平台。我们以"以书会友、深度交流"为核心理念，致力于为用户提供纯净、专业的书籍交流空间。')
               .fontSize(15)
@@ -70,7 +70,7 @@ export struct About {
       }
       .width('100%')
       .height('100%')
-      .backgroundColor('#F5F7FA')
+      .backgroundColor($r('app.color.paper_bg'))
     }.hideTitleBar(true)
   }
 }

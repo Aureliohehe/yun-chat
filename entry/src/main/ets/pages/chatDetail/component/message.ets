@@ -108,8 +108,11 @@ export struct message {
   getTextMessage() {
     Row() {
       Text(this.message.messageContent)
-        .backgroundColor(this.ifMe ? $r("app.color.second_primary") : Color.White)
-        .padding(10)
+        .fontSize(15)
+        .lineHeight(22)
+        .fontColor(this.ifMe ? Color.White : $r("app.color.ink_primary"))
+        .backgroundColor(this.ifMe ? $r("app.color.brand") : $r("app.color.paper_surface"))
+        .padding({ left: 12, right: 12, top: 9, bottom: 9 })
         .margin({
           left: 10,
           right: 10
@@ -120,13 +123,13 @@ export struct message {
               this.isAhowPopup = true
             })
         )
-        .borderRadius(4)
+        .borderRadius(12)
         .stateStyles({
           normal: {
-            .backgroundColor(this.ifMe ? $r("app.color.second_primary") : Color.White)
+            .backgroundColor(this.ifMe ? $r("app.color.brand") : $r("app.color.paper_surface"))
           },
           pressed: {
-            .backgroundColor(this.ifMe ? $r("app.color.primary") : $r("app.color.bottom_color"))
+            .backgroundColor(this.ifMe ? $r("app.color.brand_dark") : $r("app.color.paper_secondary"))
           }
         })
     }
@@ -136,7 +139,8 @@ export struct message {
   getVoiceMessage() {
     Column({space:5}){
       Row({ space: 5 }) {
-        Text(`${this.message.duration}'`)// .backgroundColor(this.ifMe ? $r("app.color.second_primary") : Color.White)
+        Text(`${this.message.duration}'`)
+          .fontColor(this.ifMe ? Color.White : $r("app.color.ink_primary"))
           .textAlign(this.ifMe ? TextAlign.End : TextAlign.Start)
           .gesture(
             LongPressGesture()
@@ -183,17 +187,18 @@ export struct message {
       .borderRadius(4)
       .stateStyles({
         normal: {
-          .backgroundColor(this.ifMe ? $r("app.color.second_primary") : Color.White)
+          .backgroundColor(this.ifMe ? $r("app.color.brand") : $r("app.color.paper_surface"))
         },
         pressed: {
-          .backgroundColor(this.ifMe ? $r("app.color.primary") : $r("app.color.bottom_color"))
+          .backgroundColor(this.ifMe ? $r("app.color.brand_dark") : $r("app.color.paper_secondary"))
         }
       })
       .width(this.getVoiceMessageWidth())
       Row() {
       if(this.VoiceText){
         Text(this.VoiceText)
-          .backgroundColor(this.ifMe ? $r("app.color.second_primary") : Color.White)
+          .fontColor(this.ifMe ? Color.White : $r("app.color.ink_primary"))
+          .backgroundColor(this.ifMe ? $r("app.color.brand") : $r("app.color.paper_surface"))
           .padding(10)
           .margin({
             left: 10,
@@ -202,10 +207,10 @@ export struct message {
           .borderRadius(4)
           .stateStyles({
             normal: {
-              .backgroundColor(this.ifMe ? $r("app.color.second_primary") : Color.White)
+              .backgroundColor(this.ifMe ? $r("app.color.brand") : $r("app.color.paper_surface"))
             },
             pressed: {
-              .backgroundColor(this.ifMe ? $r("app.color.primary") : $r("app.color.bottom_color"))
+              .backgroundColor(this.ifMe ? $r("app.color.brand_dark") : $r("app.color.paper_secondary"))
             }
           })
       }

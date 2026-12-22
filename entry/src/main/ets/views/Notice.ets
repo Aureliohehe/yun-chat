@@ -23,7 +23,7 @@ export struct Notice {
             Text('关于 “云书叙” 平台上线筹备及功能征集的通知')
               .fontSize(20)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#222')
+              .fontColor($r('app.color.ink_primary'))
               .margin({  bottom: 16 })
             Text('各位书友、合作伙伴：')
               .fontSize(16)
@@ -139,7 +139,7 @@ export struct Notice {
       }
       .width('100%')
       .height('100%')
-      .backgroundColor('#F5F7FA')
+      .backgroundColor($r('app.color.paper_bg'))
     }.hideTitleBar(true)
   }
 }

@@ -55,7 +55,7 @@ export struct PrivacyPolicy {
               .margin({ bottom: 30 })
 
             Text('如您有任何疑问，请联系：privacy@yunshuxu.com')
-              .fontColor('#4FD1C5')
+              .fontColor($r('app.color.brand'))
           }
           .padding(20)
         }
@@ -64,7 +64,7 @@ export struct PrivacyPolicy {
       }
       .width('100%')
       .height('100%')
-      .backgroundColor('#F7FAFC')
+      .backgroundColor($r('app.color.paper_bg'))
     }
     .hideTitleBar(true)
   }

@@ -195,12 +195,12 @@ export struct bottomInput {
         Image(item.icon)
           .width(30)
           .height(30)
-          .fillColor("#4c4c4c")
+          .fillColor($r('app.color.brand'))
       }
-      .backgroundColor(Color.White)
+      .backgroundColor($r('app.color.paper_surface'))
       .width(56)
       .aspectRatio(1)
-      .borderRadius(10)
+      .borderRadius(14)
       .justifyContent(FlexAlign.Center)
       .alignItems(HorizontalAlign.Center)
 
@@ -352,14 +352,14 @@ export struct bottomInput {
             .height(40)
             .textAlign(TextAlign.Center)
             .layoutWeight(1)
-            .borderRadius(4)
-            .backgroundColor(Color.White)
+            .borderRadius(12)
+            .backgroundColor($r('app.color.paper_surface'))
             .stateStyles({
               pressed: {
-                .backgroundColor($r("app.color.back_color"))
+                .backgroundColor($r("app.color.paper_secondary"))
               },
               normal: {
-                .backgroundColor(Color.White)
+                .backgroundColor($r("app.color.paper_surface"))
               }
             })
             .gesture(
@@ -396,9 +396,11 @@ export struct bottomInput {
         } else {
           TextInput({ text: $$this.messageText, controller: this.textInputCotroller })
             .maxLines(5)
+            .fontSize(15)
+            .fontColor($r('app.color.ink_primary'))
             .layoutWeight(1)
-            .borderRadius(4)
-            .backgroundColor(Color.White)
+            .borderRadius(12)
+            .backgroundColor($r('app.color.paper_surface'))
             .onSubmit(() => {
               if (this.messageText) {
                 this.sendMessage(this.messageText)
@@ -418,15 +420,13 @@ export struct bottomInput {
             .animation({
               duration: 100
             })
-            .padding({
-              left: 5
-            })
-            .width(40)
-            .height(32)
+            .width(48)
+            .height(36)
             .textAlign(TextAlign.Center)
-            .backgroundColor($r("app.color.primary"))
-            .borderRadius(4)
+            .backgroundColor($r("app.color.brand"))
+            .borderRadius(10)
             .fontColor(Color.White)
+            .fontSize(13)
             .onClick(() => {
               if (this.messageText) {
                 this.sendMessage(this.messageText)
@@ -454,7 +454,9 @@ export struct bottomInput {
         left: 10,
         right: 10
       })
-      .backgroundColor($r("app.color.back_color"))
+      .backgroundColor($r('app.color.paper_surface'))
+      .borderWidth({ top: 1 })
+      .borderColor($r('app.color.divider'))
       .bindContentCover($$this.anshuShowVoice, this.getVoiceInput(), {
         modalTransition: ModalTransition.NONE
       })
@@ -468,7 +470,7 @@ export struct bottomInput {
             }.height(100)
           })
         }
-        .backgroundColor($r("app.color.second_back_color"))
+        .backgroundColor($r('app.color.paper_secondary'))
         .width('100%')
       }
     }

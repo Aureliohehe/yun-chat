@@ -1,4 +1,4 @@
-import { CommonTitle } from './UIComponent'
+import { CommonTitle, EmptyState, SearchField, TagChip } from './UIComponent'
 
 interface Book {
   id: string;
@@ -47,107 +47,121 @@ export struct MyCollection {
     }
   ];
 
+  getFilteredBooks(): Book[] {
+    const keyword = this.searchText.trim().toLowerCase();
+    return this.books.filter(book =>
+    (this.selectedCategory === '全部' || book.category === this.selectedCategory) &&
+    (keyword === '' || book.title.toLowerCase().includes(keyword) || book.author.toLowerCase().includes(keyword))
+    )
+  }
+
   build() {
     NavDestination() {
       Column() {
         CommonTitle({
-          isShowBack: true, title: '我的收藏', onBack: () => {
+          isShowBack: true,
+          title: '我的收藏',
+          onBack: () => {
             this.pageInfos.pop()
           }
         })
-        // 搜索栏
-        Row() {
-          TextInput({ placeholder: '搜索收藏的书籍...' })
-            .width('80%')
-            .height(40)
-            .backgroundColor('#fff')
-            .borderRadius(20)
-            .padding({ left: 16, right: 16 })
-            .onChange((value: string) => {
-              this.searchText = value;
-            })
-        }
-        .width('100%')
-        .padding({ left: 16, right: 16 })
-        .margin({ top: 16, bottom: 16 })
-        .justifyContent(FlexAlign.Center)
-        // 分类标签
-        Scroll() {
-          Row() {
-            ForEach(this.categories, (category: string) => {
-              Text(category)
-                .fontSize(14)
-                .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-                .backgroundColor(this.selectedCategory === category ? '#4CAF50' : '#f0f0f0')
-                .fontColor(this.selectedCategory === category ? '#fff' : '#333')
-                .borderRadius(16)
-                .margin({ right: 8 })
-                .onClick(() => {
-                  this.selectedCategory = category;
-                })
-            })
-          }
-        }
-        .scrollable(ScrollDirection.Horizontal)
-        .scrollBar(BarState.Off)
-        .padding({ left: 16, right: 16 })
-        .margin({ bottom: 16 })
-        // 书籍列表
-        List() {
-          ForEach(this.books.filter(book =>
-          (this.selectedCategory === '全部' || book.category === this.selectedCategory) &&
-            (this.searchText === '' || book.title.includes(this.searchText) || book.author.includes(this.searchText))
-          ), (book: Book) => {
-            ListItem() {
-              Row() {
-                Image(book.cover)
-                  .width(60)
-                  .height(80)
-                  .borderRadius(8)
-                  .margin({ right: 16 })
-                Column() {
-                  Text(book.title)
-                    .fontSize(16)
-                    .fontWeight(FontWeight.Medium)
-                    .margin({ bottom: 4 })
-                  Text(book.author)
-                    .fontSize(14)
-                    .fontColor('#666')
-                    .margin({ bottom: 4 })
-                  Row() {
-                    Text('评分：')
-                      .fontSize(12)
-                      .fontColor('#999')
-                    Text(book.rating.toString())
-                      .fontSize(12)
-                      .fontColor('#ff6b35')
-                  }
-                }
-                .layoutWeight(1)
-                .alignItems(HorizontalAlign.Start)
-              }
-              .width('100%')
-              .padding(16)
-              .backgroundColor('#fff')
-              .borderRadius(8)
-              .margin({ bottom: 8 })
+
+        Column({ space: 12 }) {
+          SearchField({
+            placeholder: '搜索收藏的书籍',
+            value: this.searchText,
+            onChange: (value: string) => {
+              this.searchText = value
             }
           })
+
+          Scroll() {
+            Row({ space: 8 }) {
+              ForEach(this.categories, (category: string) => {
+                TagChip({
+                  label: category,
+                  selected: this.selectedCategory === category,
+                  onTap: () => {
+                    this.selectedCategory = category
+                  }
+                })
+              })
+            }
+          }
+          .scrollable(ScrollDirection.Horizontal)
+          .scrollBar(BarState.Off)
         }
         .width('100%')
-        .height('100%')
-        .padding({ left: 16, right: 16 })
+        .padding({ left: 20, right: 20, top: 8, bottom: 8 })
+
+        if (this.getFilteredBooks().length > 0) {
+          List({ space: 10 }) {
+            ForEach(this.getFilteredBooks(), (book: Book) => {
+              ListItem() {
+                Row({ space: 14 }) {
+                  Image(book.cover)
+                    .width(64)
+                    .height(88)
+                    .borderRadius(10)
+                    .objectFit(ImageFit.Cover)
+
+                  Column({ space: 6 }) {
+                    Text(book.title)
+                      .fontSize(16)
+                      .fontWeight(FontWeight.Medium)
+                      .fontColor($r('app.color.ink_primary'))
+                      .maxLines(1)
+                      .textOverflow({ overflow: TextOverflow.Ellipsis })
+
+                    Text(book.author)
+                      .fontSize(13)
+                      .fontColor($r('app.color.ink_secondary'))
+                      .maxLines(1)
+                      .textOverflow({ overflow: TextOverflow.Ellipsis })
+
+                    Row({ space: 6 }) {
+                      Text('★ ' + book.rating.toString())
+                        .fontSize(12)
+                        .fontColor($r('app.color.accent_gold'))
+
+                      Text(book.category)
+                        .fontSize(11)
+                        .fontColor($r('app.color.brand'))
+                        .backgroundColor($r('app.color.brand_light'))
+                        .padding({ left: 8, right: 8, top: 3, bottom: 3 })
+                        .borderRadius(10)
+                    }
+                  }
+                  .alignItems(HorizontalAlign.Start)
+                  .layoutWeight(1)
+                }
+                .width('100%')
+                .padding(14)
+                .backgroundColor($r('app.color.paper_surface'))
+                .borderRadius(14)
+                .border({ width: 1, color: $r('app.color.divider') })
+              }
+            })
+          }
+          .width('100%')
+          .layoutWeight(1)
+          .padding({ left: 20, right: 20, bottom: 20 })
+          .scrollBar(BarState.Off)
+        } else {
+          Column() {
+            EmptyState({
+              title: '收藏夹里还没有这本书',
+              description: '换个分类或关键词试试',
+              icon: $r('app.media.book_bainian')
+            })
+          }
+          .width('100%')
+          .layoutWeight(1)
+        }
       }
       .width('100%')
       .height('100%')
-      .backgroundColor('#F5F7FA')
+      .backgroundColor($r('app.color.paper_bg'))
     }.hideTitleBar(true)
-  }
-}
-
-@Component
-struct MyCollectionPage {
-  build() {
-    MyCollection();
   }
 }

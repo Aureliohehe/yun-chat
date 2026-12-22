@@ -121,24 +121,58 @@ struct Detail {
   }
   build() {
     Column() {
-      Stack({ alignContent: Alignment.Start }) {
-        Image($r("app.media.back"))
-          .zIndex(2)
-          .height(30)
+      Column() {
+        Row() {
+          Row() {
+            Image($r("app.media.back"))
+              .width(24)
+              .height(24)
+              .fillColor($r('app.color.ink_primary'))
+          }
+          .width(44)
+          .height(44)
+          .justifyContent(FlexAlign.Start)
+          .alignItems(VerticalAlign.Center)
           .onClick(() => {
             router.back()
           })
-        Text(this.ifInputing ? "对方正在输入..." : this.person.userName)
-          .width("100%")
-          .height("100%")
-          .textAlign(TextAlign.Center)
+
+          Column({ space: 2 }) {
+            Text(this.person.userName)
+              .fontSize(17)
+              .fontWeight(FontWeight.Medium)
+              .fontColor($r('app.color.ink_primary'))
+              .maxLines(1)
+              .textOverflow({ overflow: TextOverflow.Ellipsis })
+
+            Text(this.ifInputing ? '对方正在输入...' : '书友会话')
+              .fontSize(11)
+              .fontColor(this.ifInputing ? $r('app.color.brand') : $r('app.color.ink_muted'))
+          }
+          .layoutWeight(1)
+          .alignItems(HorizontalAlign.Center)
+
+          Row() {
+            Text('···')
+              .fontSize(20)
+              .fontColor($r('app.color.ink_secondary'))
+          }
+          .width(44)
+          .height(44)
+          .justifyContent(FlexAlign.End)
+          .alignItems(VerticalAlign.Center)
+        }
+        .width('100%')
+        .height(56)
+        .padding({ left: 12, right: 12 })
+        .backgroundColor($r('app.color.paper_surface'))
+        .alignItems(VerticalAlign.Center)
+
+        Divider()
+          .strokeWidth(1)
+          .color($r('app.color.divider'))
       }
-      .width("100%")
-      .padding({
-        left: 10,
-        right: 10
-      })
-      .height(50)
+      .width('100%')
       Column() {
         // Button().onClick(()=>{this.scroller.scrollEdge(Edge.Bottom)})
         List({ scroller: this.scroller }) {

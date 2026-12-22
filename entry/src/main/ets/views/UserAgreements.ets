@@ -55,7 +55,7 @@ export struct UserAgreements {
               .margin({ bottom: 30 })
 
             Text('最后更新日期：2025年7月18日')
-              .fontColor(Color.Gray)
+              .fontColor($r('app.color.ink_muted'))
           }
           .padding(20)
         }
@@ -64,7 +64,7 @@ export struct UserAgreements {
       }
       .width('100%')
       .height('100%')
-      .backgroundColor('#F7FAFC')
+      .backgroundColor($r('app.color.paper_bg'))
     }
     .hideTitleBar(true)
   }
