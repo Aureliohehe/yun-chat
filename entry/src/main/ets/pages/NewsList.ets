@@ -1,4 +1,5 @@
 import { router } from '@kit.ArkUI'
+import { EmptyState, SearchField } from '../views/UIComponent'
 
 class NewsItem {
   image: Resource = $r("app.media.mei06")
@@ -57,16 +58,14 @@ export struct NewsList {
     }
   ]
 
-  @State searchKeyword: string = "" // 搜索关键词
-  @State filteredItems: NewsItem[] = [] // 过滤后的列表
-  @State isSearching: boolean = false // 是否正在搜索
+  @State searchKeyword: string = ""
+  @State filteredItems: NewsItem[] = []
+  @State isSearching: boolean = false
 
-  // 初始化时显示所有项目
   aboutToAppear() {
     this.filteredItems = [...this.newsItems]
   }
 
-  // 搜索函数
   searchNews() {
     if (this.searchKeyword.trim() === "") {
       this.filteredItems = [...this.newsItems]
@@ -75,7 +74,7 @@ export struct NewsList {
     }
 
     this.isSearching = true
-    const keyword = this.searchKeyword.toLowerCase()
+    const keyword = this.searchKeyword.trim().toLowerCase()
     this.filteredItems = this.newsItems.filter(item =>
     item.title.toLowerCase().includes(keyword) ||
     item.content.toLowerCase().includes(keyword)
@@ -84,47 +83,45 @@ export struct NewsList {
 
   build() {
     Column() {
-      // 顶部导航栏
-      Row({ space: 20 }) {
-        Text("推荐")
-          .fontSize(18)
-          .fontColor(Color.Black)
+      Column({ space: 4 }) {
+        Text('卷藏')
+          .fontSize(22)
+          .fontWeight(FontWeight.Bold)
+          .fontColor($r('app.color.ink_primary'))
+
+        Text('在书页之间，遇见下一本好书')
+          .fontSize(13)
+          .fontColor($r('app.color.ink_secondary'))
       }
       .width('100%')
-      .padding(15)
-      .backgroundColor(Color.White)
-      .justifyContent(FlexAlign.Start)
+      .padding({ left: 20, right: 20, top: 16, bottom: 12 })
+      .alignItems(HorizontalAlign.Start)
 
-      // 搜索框
       Row() {
-        TextInput({ placeholder: "输入关键词搜索" })
-          .width('80%')
-          .height(80)
-          .onChange((value: string) => {
+        SearchField({
+          placeholder: '搜索书名或简介',
+          value: this.searchKeyword,
+          onChange: (value: string) => {
             this.searchKeyword = value
-          })
-
-        Button("搜索")
-          .width('20%')
-          .height(40)
-          .onClick(() => {
             this.searchNews()
-          })
+          }
+        })
       }
       .width('100%')
-      .padding(10)
-      .backgroundColor(Color.White)
+      .padding({ left: 20, right: 20, bottom: 12 })
 
-      // 显示搜索结果提示
       if (this.isSearching) {
         Row() {
-          Text(`搜索到 ${this.filteredItems.length} 条结果`)
-            .fontSize(14)
-            .fontColor("#666666")
+          Text(`找到 ${this.filteredItems.length} 本相关书籍`)
+            .fontSize(12)
+            .fontColor($r('app.color.ink_secondary'))
+
+          Blank()
 
           if (this.filteredItems.length === 0) {
-            Button("显示全部")
-              .margin({ left: 10 })
+            Text('显示全部')
+              .fontSize(12)
+              .fontColor($r('app.color.brand'))
               .onClick(() => {
                 this.searchKeyword = ""
                 this.searchNews()
@@ -132,44 +129,48 @@ export struct NewsList {
           }
         }
         .width('100%')
-        .padding({ left: 10, right: 10, bottom: 5 })
-        .justifyContent(FlexAlign.Start)
+        .padding({ left: 20, right: 20, bottom: 8 })
+        .alignItems(VerticalAlign.Center)
       }
 
-      // 书籍列表主体
       Scroll() {
-        Column() {
+        Column({ space: 12 }) {
           if (this.filteredItems.length > 0) {
             ForEach(this.filteredItems, (item: NewsItem) => {
-              Row({ space: 10 }) {
+              Row({ space: 14 }) {
                 Image(item.image)
-                  .width(120)
-                  .height(80)
+                  .width(76)
+                  .height(104)
                   .objectFit(ImageFit.Cover)
-                  .borderRadius(8)
+                  .borderRadius(10)
 
-                Column({ space: 5 }) {
+                Column({ space: 8 }) {
                   Text(item.title)
-                    .fontSize(16)
-                    .fontWeight(FontWeight.Bold)
-                    .fontColor(Color.Black)
+                    .fontSize(17)
+                    .fontWeight(FontWeight.Medium)
+                    .fontColor($r('app.color.ink_primary'))
                     .maxLines(1)
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
 
                   Text(item.content)
-                    .fontSize(14)
-                    .fontColor("#666666")
-                    .maxLines(2)
+                    .fontSize(13)
+                    .fontColor($r('app.color.ink_secondary'))
+                    .lineHeight(20)
+                    .maxLines(3)
                     .textOverflow({ overflow: TextOverflow.Ellipsis })
+
+                  Text('查看详情  →')
+                    .fontSize(12)
+                    .fontColor($r('app.color.brand'))
                 }
                 .alignItems(HorizontalAlign.Start)
                 .layoutWeight(1)
               }
-              .padding(10)
+              .padding(14)
               .width('100%')
-              .backgroundColor(Color.White)
-              .borderRadius(8)
-              .margin({ bottom: 10 })
+              .backgroundColor($r('app.color.paper_surface'))
+              .borderRadius(14)
+              .border({ width: 1, color: $r('app.color.divider') })
               .onClick(() => {
                 router.pushUrl({
                   url: 'pages/NewsDetail',
@@ -177,29 +178,22 @@ export struct NewsList {
                 })
               })
             })
-          } else if (this.isSearching) {
-            // 没有搜索结果时的提示
-            Column() {
-              Image($r("app.media.mei06")) // 可以使用一个搜索无结果的图片
-                .width(100)
-                .height(100)
-                .margin({ bottom: 20 })
-              Text("没有找到相关书籍")
-                .fontSize(16)
-                .fontColor("#999999")
-            }
-            .width('100%')
-            .height(200)
-            .justifyContent(FlexAlign.Center)
+          } else {
+            EmptyState({
+              title: '没有找到相关书籍',
+              description: '换一个关键词，或点击上方“显示全部”',
+              icon: $r('app.media.book_bainian')
+            })
           }
         }
-        .padding(10)
+        .width('100%')
+        .padding({ left: 20, right: 20, top: 4, bottom: 20 })
       }
-      .backgroundColor("#f5f5f5")
       .layoutWeight(1)
+      .scrollBar(BarState.Off)
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(Color.White)
+    .backgroundColor($r('app.color.paper_bg'))
   }
 }

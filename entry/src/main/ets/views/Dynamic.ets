@@ -114,121 +114,170 @@ export struct Dynamic {
     )
   }
 
+  typeLabel(type: string): string {
+    if (type === 'review') {
+      return '书评'
+    }
+    if (type === 'recommend') {
+      return '荐书'
+    }
+    if (type === 'article') {
+      return '随笔'
+    }
+    return '创作'
+  }
+
   build() {
     Column() {
-      // 顶部标题
       Row() {
-        Text('品筵')
-          .fontSize(20)
-          .fontColor('#4B5563')
-          .fontWeight(600)
+        Column({ space: 4 }) {
+          Text('品筳')
+            .fontSize(22)
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.ink_primary'))
+
+          Text('书友们的阅读片段')
+            .fontSize(13)
+            .fontColor($r('app.color.ink_secondary'))
+        }
+        .alignItems(HorizontalAlign.Start)
+
         Blank()
-        // 可加“发布动态”按钮
-        Image($r('app.media.ic_add'))
-          .width(24)
-          .height(24)
-          .onClick(() => {
-            // 预留发布动态功能
-          })
+
+        Row() {
+          Text('+')
+            .fontSize(24)
+            .fontColor(Color.White)
+        }
+        .width(36)
+        .height(36)
+        .justifyContent(FlexAlign.Center)
+        .alignItems(VerticalAlign.Center)
+        .backgroundColor($r('app.color.brand'))
+        .borderRadius(18)
+        .onClick(() => {
+          // 预留发布动态入口
+        })
       }
       .width('100%')
-      .padding({ left: 16, right: 16, top: 12, bottom: 12 })
+      .padding({ left: 20, right: 20, top: 16, bottom: 12 })
 
-      // 动态列表
-      List() {
+      List({ space: 12 }) {
         ForEach(this.feedList, (feed: Feed) => {
           ListItem() {
-            Column() {
-              Row() {
+            Column({ space: 10 }) {
+              Row({ space: 10 }) {
                 Image(feed.user.avatar)
-                  .width(40)
-                  .height(40)
-                  .borderRadius(20)
-                  .backgroundColor('#E5E7EB')
-                Column() {
+                  .width(42)
+                  .height(42)
+                  .borderRadius(21)
+                  .objectFit(ImageFit.Cover)
+                  .backgroundColor($r('app.color.paper_secondary'))
+
+                Column({ space: 3 }) {
                   Text(feed.user.name)
                     .fontSize(15)
-                    .fontWeight(500)
-                    .fontColor('#22223B')
+                    .fontWeight(FontWeight.Medium)
+                    .fontColor($r('app.color.ink_primary'))
+
                   Text(feed.time)
                     .fontSize(11)
-                    .fontColor('#9CA3AF')
+                    .fontColor($r('app.color.ink_muted'))
                 }
-                .margin({ left: 10 })
-                Blank()
-              }
-              .margin({ bottom: 6 })
+                .alignItems(HorizontalAlign.Start)
+                .layoutWeight(1)
 
-              // 动态内容
-              if (feed.type === 'review' || feed.type === 'recommend' || feed.type === 'article') {
-                Text(feed.content)
-                  .fontSize(14)
-                  .fontColor('#22223B')
-                  .margin({ bottom: 4 })
+                Text(this.typeLabel(feed.type))
+                  .fontSize(11)
+                  .fontColor($r('app.color.brand'))
+                  .backgroundColor($r('app.color.brand_light'))
+                  .padding({ left: 10, right: 10, top: 4, bottom: 4 })
+                  .borderRadius(10)
               }
-              if (feed.type === 'recommend' && feed.bookTitle) {
-                Text('推荐书籍：《' + feed.bookTitle + '》')
-                  .fontSize(13)
-                  .fontColor('#3B82F6')
-                  .margin({ bottom: 4 })
+              .width('100%')
+              .alignItems(VerticalAlign.Center)
+
+              Text(feed.content)
+                .fontSize(15)
+                .fontColor($r('app.color.ink_primary'))
+                .lineHeight(23)
+                .width('100%')
+
+              if (feed.bookTitle) {
+                Row({ space: 6 }) {
+                  Text('相关书籍')
+                    .fontSize(11)
+                    .fontColor($r('app.color.ink_muted'))
+
+                  Text(feed.type === 'review' ? '《' + feed.bookTitle + '》' : '推荐《' + feed.bookTitle + '》')
+                    .fontSize(12)
+                    .fontWeight(FontWeight.Medium)
+                    .fontColor($r('app.color.brand'))
+                }
+                .width('100%')
+                .padding({ left: 10, right: 10, top: 8, bottom: 8 })
+                .backgroundColor($r('app.color.brand_light'))
+                .borderRadius(10)
               }
-              if (feed.type === 'review' && feed.bookTitle) {
-                Text('书名：《' + feed.bookTitle + '》')
-                  .fontSize(13)
-                  .fontColor('#3B82F6')
-                  .margin({ bottom: 4 })
-              }
-              if (feed.type === 'art' && feed.image) {
+
+              if (feed.image) {
                 Image(feed.image)
-                  .width(120)
-                  .height(80)
-                  .borderRadius(8)
-                  .margin({ bottom: 4 })
+                  .width('100%')
+                  .height(160)
+                  .borderRadius(10)
+                  .objectFit(ImageFit.Cover)
               }
 
-              // 点赞评论区
-              Row() {
-                // 点赞按钮
-                Row() {
+              Divider()
+                .strokeWidth(1)
+                .color($r('app.color.divider'))
+
+              Row({ space: 20 }) {
+                Row({ space: 5 }) {
                   Image(feed.liked ? $r('app.media.ic_like_filled') : $r('app.media.ic_like'))
-                    .width(20)
-                    .height(20)
-                    .onClick(() => this.toggleLike(feed.id))
+                    .width(18)
+                    .height(18)
                   Text(feed.likes.toString())
-                    .fontSize(13)
-                    .fontColor(feed.liked ? '#EF4444' : '#6B7280')
-                    .margin({ left: 4, right: 12 })
+                    .fontSize(12)
+                    .fontColor(feed.liked ? $r('app.color.danger') : $r('app.color.ink_secondary'))
                 }
-                // 评论按钮
-                Row() {
+                .alignItems(VerticalAlign.Center)
+                .onClick(() => this.toggleLike(feed.id))
+
+                Row({ space: 5 }) {
                   Image($r('app.media.ic_comment'))
-                    .width(20)
-                    .height(20)
-                    .onClick(() => {
-                      // 预留评论弹窗或跳转
-                    })
+                    .width(18)
+                    .height(18)
                   Text(feed.comments.toString())
-                    .fontSize(13)
-                    .fontColor('#6B7280')
-                    .margin({ left: 4 })
+                    .fontSize(12)
+                    .fontColor($r('app.color.ink_secondary'))
                 }
+                .alignItems(VerticalAlign.Center)
+
                 Blank()
+
+                Text('分享')
+                  .fontSize(12)
+                  .fontColor($r('app.color.ink_muted'))
               }
-              .margin({ top: 4 })
+              .width('100%')
+              .alignItems(VerticalAlign.Center)
             }
-            .padding({ top: 12, bottom: 12, left: 16, right: 16 })
-            .backgroundColor('#e6f9e6')
-            .borderRadius(10)
-            .margin({ bottom: 10 })
+            .width('100%')
+            .padding(16)
+            .backgroundColor($r('app.color.paper_surface'))
+            .borderRadius(16)
+            .border({ width: 1, color: $r('app.color.divider') })
           }
         })
       }
       .width('100%')
-      .backgroundColor('#F9FAFB')
       .layoutWeight(1)
+      .padding({ left: 20, right: 20, bottom: 20 })
+      .scrollBar(BarState.Off)
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#fff')
+    .backgroundColor($r('app.color.paper_bg'))
   }
 }
